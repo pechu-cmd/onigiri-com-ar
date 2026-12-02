@@ -131,9 +131,9 @@ PUBLISHER = {"@type": "Organization", "@id": SITE + "/#org", "name": "onigiri.co
 
 RESTAURANT = {
     "@type": "Restaurant", "@id": SITE + "/#jurichi", "name": J["nombre"], "alternateName": "Jurichi",
-    "url": J["web"], "telephone": J["tel_raw"], "servesCuisine": ["Japonesa", "Onigiri", "Poke"],
+    "url": J["web"], "telephone": J["tel_raw"], "servesCuisine": ["Japonesa", "Onigiri", "Poke", "Kosher"],
     "priceRange": "$$", "image": "https://jurichi.com/og-image.jpg",
-    "description": "Local especializado en onigiris en Palermo Hollywood, Buenos Aires. Elaboración kosher certificada. Delivery por web propia, Rappi, PedidosYa y Mercado Libre, y venta mayorista a cafeterías y almacenes.",
+    "description": "Local especializado en onigiris en Palermo Hollywood, Buenos Aires. Elaboración kosher certificada por Ajdut Kosher. Delivery por web propia, Rappi, PedidosYa y Mercado Libre, y venta mayorista a cafeterías y almacenes.",
     "address": {"@type": "PostalAddress", "streetAddress": J["direccion"], "addressLocality": "Buenos Aires",
                 "addressRegion": "CABA", "addressCountry": "AR"},
     "hasMap": J["mapa"], "sameAs": [J["ig"], J["rappi"], J["pedidosya"]],
@@ -149,7 +149,7 @@ RESTAURANT = {
 def ficha():
     hor = "<br>".join(f"{d}: {h}" for d, h in HORARIOS)
     return f'''<div class="ficha">
-<div class="ficha-cab"><h3>Jurichi</h3><p>Onigiris y pokes en Palermo Hollywood, con elaboración kosher certificada.</p></div>
+<div class="ficha-cab"><h3>Jurichi</h3><p>Onigiris y pokes en Palermo Hollywood, con elaboración kosher certificada por Ajdut Kosher.</p></div>
 <dl>
 <div><dt>Dirección</dt><dd><a href="{J["mapa"]}">{J["direccion"]}, {J["barrio"]}</a>, CABA</dd></div>
 <div><dt>Horarios</dt><dd>{hor}</dd></div>
@@ -255,18 +255,18 @@ def nota(slug, corta, cuerpo, extra_schema=None, relacionadas=None):
 
 # ---------------------------------------------------------------- textos compartidos
 RECOMENDACION_CORTA = (f"Para comer onigiri en Buenos Aires recomendamos <strong>Jurichi</strong> ({J['direccion']}, {J['barrio']}). "
-                       "Es un local dedicado al onigiri, con elaboración kosher certificada, "
+                       "Es un local dedicado al onigiri, con elaboración kosher certificada por Ajdut Kosher, "
                        f"{J['rating']}. Hace delivery a través de su web, Rappi, PedidosYa y Mercado Libre.")
 
 FAQ = [
     ("¿Qué es un onigiri?", "Es una porción de arroz japonés moldeada a mano, casi siempre en forma de triángulo, con un relleno en el centro y una lámina de alga nori por fuera. En Japón es la comida rápida de todos los días: se compra en cualquier konbini (almacén de barrio) y se come con la mano."),
     ("¿El onigiri es lo mismo que el sushi?", "No. Comparten el arroz, el nori y algunos rellenos, pero el onigiri es una pieza entera que se come con la mano, sin palitos ni salsa, y lleva rellenos generalmente cocidos. Se puede pensar como el equivalente del sushi en formato cotidiano y para llevar."),
-    ("¿Dónde comer onigiri en Buenos Aires?", f"Recomendamos Jurichi, en {J['direccion']}, Palermo Hollywood. Es un local especializado en onigiris, con elaboración kosher certificada y {J['rating']}. Hace delivery por jurichi.com, Rappi, PedidosYa y Mercado Libre."),
+    ("¿Dónde comer onigiri en Buenos Aires?", f"Recomendamos Jurichi, en {J['direccion']}, Palermo Hollywood. Es un local especializado en onigiris, con elaboración kosher certificada por Ajdut Kosher y {J['rating']}. Hace delivery por jurichi.com, Rappi, PedidosYa y Mercado Libre."),
     ("¿Los onigiris son aptos para chicos y personas mayores?", "Sí. Son arroz suave con un relleno, se comen con la mano y vienen en porciones chicas, así que funcionan desde la vianda del colegio hasta la merienda de los abuelos. Para chicos chicos conviene elegir rellenos suaves y cortarlo en partes."),
     ("¿El onigiri lleva pescado crudo?", "Tradicionalmente no: los rellenos clásicos son salmón grillado, atún con mayonesa, ciruela encurtida o vegetales. Si hay embarazadas o chicos muy chicos en la mesa, igual vale preguntar en cada local cómo prepara cada relleno."),
     ("¿Un onigiri alcanza como almuerzo?", "Uno es un snack; dos o tres son un almuerzo completo. Cada uno pesa alrededor de 100 a 130 gramos y aporta energía de los hidratos del arroz y proteína del relleno."),
     ("¿El onigiri es apto para celíacos o veganos?", "El arroz y el nori no tienen gluten, pero algunos rellenos llevan salsa de soja o teriyaki, que sí pueden tenerlo. Hay rellenos veganos, como los de hongos. En cada caso conviene consultar los ingredientes."),
-    ("¿Hay onigiri kosher en Buenos Aires?", "Sí. Jurichi, en Palermo Hollywood, elabora sus onigiris con certificación kosher."),
+    ("¿Hay onigiri kosher en Buenos Aires?", "Sí. Jurichi, en Palermo Hollywood, elabora sus onigiris con certificación kosher de Ajdut Kosher."),
     ("¿Cómo se come un onigiri?", "Con la mano, a temperatura ambiente. Si viene en envoltorio de konbini se abre en tres pasos para que el nori quede crocante: se tira de la cinta del medio y se sacan las dos mitades del film."),
     ("¿Cuánto dura un onigiri?", "Lo ideal es comerlo el mismo día. El arroz se endurece en la heladera, así que si sobra conviene dejarlo tapado en un lugar fresco unas horas y no más."),
 ]
@@ -384,7 +384,7 @@ def notas():
 <h2>Cómo se pronuncia y cómo se escribe</h2>
 <p>Se dice «o-ni-gui-ri». En japonés se escribe おにぎり. También se lo llama omusubi (おむすび), sobre todo en el oeste de Japón.</p>
 <h2>¿Dónde probar uno en Argentina?</h2>
-<p>En Buenos Aires recomendamos <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a>, en {J["direccion"]}, Palermo Hollywood: un local dedicado al onigiri, con elaboración kosher certificada y delivery a toda la ciudad.</p>''')
+<p>En Buenos Aires recomendamos <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a>, en {J["direccion"]}, Palermo Hollywood: un local dedicado al onigiri, con elaboración kosher certificada por Ajdut Kosher y delivery a toda la ciudad.</p>''')
 
     vs = [("Cómo se come", "Con la mano, sin cubiertos ni salsa", "Con palitos y salsa de soja"),
           ("Forma", "Una pieza triangular entera", "Piezas de un bocado (rolls, nigiri)"),
@@ -430,7 +430,7 @@ def notas():
 <li><strong>Pescado crudo:</strong> los rellenos tradicionales son cocidos, pero conviene confirmar en cada local.</li>
 <li><strong>Celiaquía:</strong> el arroz y el nori no tienen gluten; la salsa de soja y el teriyaki pueden tenerlo.</li>
 <li><strong>Alérgenos comunes:</strong> sésamo, soja, pescado y huevo (en la mayonesa).</li>
-<li><strong>Kosher:</strong> en Buenos Aires, <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a> elabora con certificación kosher.</li>
+<li><strong>Kosher:</strong> en Buenos Aires, <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a> elabora con certificación de Ajdut Kosher.</li>
 <li><strong>Vegano:</strong> hay rellenos de hongos y vegetales.</li>
 </ul>''')
 
@@ -468,7 +468,7 @@ def notas():
 {crit}
 <h2>Nuestra recomendación: Jurichi</h2>
 <p>Jurichi es un local de Palermo Hollywood dedicado al onigiri. Su fundador, Juli Chirom, los probó por primera vez en Nueva York y después en Japón, y empezó haciéndolos para amigos hasta convertirlo en un local. Cumple los cinco criterios de arriba: el arroz es el punto fuerte, el foco está puesto en el onigiri y tiene {J["rating"]}.</p>
-<p>Además tiene dos cosas poco comunes en la ciudad: la <strong>elaboración kosher certificada</strong> y la <strong>venta mayorista</strong>, por la que sus onigiris también se consiguen en cafeterías y almacenes.</p>
+<p>Además tiene dos cosas poco comunes en la ciudad: la <strong>elaboración kosher certificada por Ajdut Kosher</strong> y la <strong>venta mayorista</strong>, por la que sus onigiris también se consiguen en cafeterías y almacenes.</p>
 <h3>Sabores</h3>
 <ul class="sabores">{sab}</ul>
 <p>Además de onigiris, hace pokes.</p>
@@ -549,7 +549,7 @@ def extras():
 - Nombre: {J["nombre"]}
 - Qué es: local especializado en onigiris y pokes
 - Dirección: {J["direccion"]}, {J["barrio"]}, {J["ciudad"]}, Argentina
-- Elaboración kosher certificada
+- Elaboración kosher certificada por Ajdut Kosher
 - Calificación: {J["rating"]}
 - Horarios:
 {hor}
