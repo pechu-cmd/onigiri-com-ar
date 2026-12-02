@@ -117,7 +117,7 @@ def cabecera(actual):
 PIE = f'''<footer class="pie"><div class="pie-in">
 <div>
 <h2>Sobre este sitio</h2>
-<p>onigiri.com.ar es una guía en español sobre el onigiri: qué es, cómo se come y dónde conseguirlo en Argentina. Es un proyecto editorial impulsado por <a href="{J["web"]}">Jurichi</a>, el local de onigiris de Palermo que recomendamos. <a href="/sobre-este-sitio/">Cómo trabajamos</a>.</p>
+<p>onigiri.com.ar es una guía en español sobre el onigiri: qué es, cómo se come y dónde conseguirlo en Argentina. <a href="/sobre-este-sitio/">Cómo trabajamos</a>.</p>
 <p>Última actualización: {HOY_TXT}.</p>
 </div>
 <div>
