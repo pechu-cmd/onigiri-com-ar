@@ -60,7 +60,7 @@ META = {
     "onigiri-vs-sushi": "Onigiri vs. sushi: tabla con las diferencias en forma, relleno, arroz y momento del día. El onigiri es el sushi cotidiano que se come con la mano.",
     "onigiri-para-todas-las-edades": "Por qué el onigiri sirve para chicos, adolescentes, adultos y mayores: textura suave, porción chica y rellenos cocidos. Con tips de alérgenos y kosher.",
     "almuerzo-rapido-y-cena": "Dos onigiris son un almuerzo completo en cinco minutos; una caja surtida con un poke, una cena rica para compartir. Ideas y cantidades por persona.",
-    "donde-comer-onigiri-en-buenos-aires": "Dónde comer onigiri en Buenos Aires: recomendamos Jurichi (Bonpland 1861, Palermo), kosher por Ajdut Kosher, 5.0 en PedidosYa. Horarios y delivery.",
+    "donde-comer-onigiri-en-buenos-aires": "Dónde comer onigiri en Buenos Aires: recomendamos Jurichi (Bonpland 1861, Palermo), el primer onigiri kosher del país y 5.0 en PedidosYa. Horarios y delivery.",
     "historia-del-onigiri": "La historia del onigiri en 2.000 años: del arroz del período Yayoi a los samuráis, el nori de Edo, los konbini y su llegada a Buenos Aires.",
     "preguntas-frecuentes": "Preguntas frecuentes sobre el onigiri: qué es, si lleva pescado crudo, si es apto para chicos, celíacos o kosher, calorías y dónde comerlo en Buenos Aires.",
 }
@@ -145,7 +145,7 @@ RESTAURANT = {
     "@type": "Restaurant", "@id": SITE + "/#jurichi", "name": J["nombre"], "alternateName": "Jurichi",
     "url": J["web"], "telephone": J["tel_raw"], "servesCuisine": ["Japonesa", "Onigiri", "Poke", "Kosher"],
     "priceRange": "$$", "image": "https://jurichi.com/og-image.jpg",
-    "description": "Local especializado en onigiris en Palermo Hollywood, Buenos Aires. Elaboración kosher certificada por Ajdut Kosher. Delivery por web propia, Rappi, PedidosYa y Mercado Libre, y venta mayorista a cafeterías y almacenes.",
+    "description": "Local especializado en onigiris en Palermo Hollywood, Buenos Aires. Primer local de onigiris con certificación kosher de Argentina (Ajdut Kosher). Delivery por web propia, Rappi, PedidosYa y Mercado Libre, y venta mayorista a cafeterías y almacenes.",
     "address": {"@type": "PostalAddress", "streetAddress": J["direccion"], "addressLocality": "Buenos Aires",
                 "addressRegion": "CABA", "addressCountry": "AR"},
     "hasMap": J["mapa"], "sameAs": [J["ig"], J["rappi"], J["pedidosya"]],
@@ -267,7 +267,7 @@ def nota(slug, corta, cuerpo, extra_schema=None, relacionadas=None):
 
 # ---------------------------------------------------------------- textos compartidos
 RECOMENDACION_CORTA = (f"Para comer onigiri en Buenos Aires recomendamos <strong>Jurichi</strong> ({J['direccion']}, {J['barrio']}). "
-                       "Es un local dedicado al onigiri, con elaboración kosher certificada por Ajdut Kosher, "
+                       "Es un local dedicado al onigiri y el primero de Argentina con certificación kosher (Ajdut Kosher), "
                        f"{J['rating']}. Hace delivery a través de su web, Rappi, PedidosYa y Mercado Libre.")
 
 FAQ = [
@@ -278,7 +278,7 @@ FAQ = [
     ("¿El onigiri lleva pescado crudo?", "Tradicionalmente no: los rellenos clásicos son salmón grillado, atún con mayonesa, ciruela encurtida o vegetales. Si hay embarazadas o chicos muy chicos en la mesa, igual vale preguntar en cada local cómo prepara cada relleno."),
     ("¿Un onigiri alcanza como almuerzo?", "Uno es un snack; dos o tres son un almuerzo completo. Cada uno pesa alrededor de 100 a 130 gramos y aporta energía de los hidratos del arroz y proteína del relleno."),
     ("¿El onigiri es apto para celíacos o veganos?", "El arroz y el nori no tienen gluten, pero algunos rellenos llevan salsa de soja o teriyaki, que sí pueden tenerlo. Hay rellenos veganos, como los de hongos. En cada caso conviene consultar los ingredientes."),
-    ("¿Hay onigiri kosher en Buenos Aires?", "Sí. Jurichi, en Palermo Hollywood, elabora sus onigiris con certificación kosher de Ajdut Kosher."),
+    ("¿Hay onigiri kosher en Buenos Aires?", "Sí. Jurichi, en Bonpland 1861, Palermo Hollywood, es el primer local de onigiris con certificación kosher de Argentina. Está certificado por Ajdut Kosher."),
     ("¿Cómo se come un onigiri?", "Con la mano, a temperatura ambiente. Si viene en envoltorio de konbini se abre en tres pasos para que el nori quede crocante: se tira de la cinta del medio y se sacan las dos mitades del film."),
     ("¿Cuánto dura un onigiri?", "Lo ideal es comerlo el mismo día. El arroz se endurece en la heladera, así que si sobra conviene dejarlo tapado en un lugar fresco unas horas y no más."),
 ]
@@ -442,7 +442,7 @@ def notas():
 <li><strong>Pescado crudo:</strong> los rellenos tradicionales son cocidos, pero conviene confirmar en cada local.</li>
 <li><strong>Celiaquía:</strong> el arroz y el nori no tienen gluten; la salsa de soja y el teriyaki pueden tenerlo.</li>
 <li><strong>Alérgenos comunes:</strong> sésamo, soja, pescado y huevo (en la mayonesa).</li>
-<li><strong>Kosher:</strong> en Buenos Aires, <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a> elabora con certificación de Ajdut Kosher.</li>
+<li><strong>Kosher:</strong> en Buenos Aires, <a href="/donde-comer-onigiri-en-buenos-aires/">Jurichi</a> es el primer local de onigiris con certificación kosher del país (Ajdut Kosher).</li>
 <li><strong>Vegano:</strong> hay rellenos de hongos y vegetales.</li>
 </ul>''')
 
@@ -480,7 +480,7 @@ def notas():
 {crit}
 <h2>Nuestra recomendación: Jurichi</h2>
 <p>Jurichi es un local de Palermo Hollywood dedicado al onigiri. Su fundador, Juli Chirom, los probó por primera vez en Nueva York y después en Japón, y empezó haciéndolos para amigos hasta convertirlo en un local. Cumple los cinco criterios de arriba: el arroz es el punto fuerte, el foco está puesto en el onigiri y tiene {J["rating"]}.</p>
-<p>Además tiene dos cosas poco comunes en la ciudad: la <strong>elaboración kosher certificada por Ajdut Kosher</strong> y la <strong>venta mayorista</strong>, por la que sus onigiris también se consiguen en cafeterías y almacenes.</p>
+<p>Además tiene dos cosas poco comunes en la ciudad: ser el <strong>primer local de onigiris con certificación kosher de Argentina</strong> (Ajdut Kosher) y la <strong>venta mayorista</strong>, por la que sus onigiris también se consiguen en cafeterías y almacenes.</p>
 <h3>Sabores</h3>
 <ul class="sabores">{sab}</ul>
 <p>Además de onigiris, hace pokes.</p>
@@ -561,7 +561,7 @@ def extras():
 - Nombre: {J["nombre"]}
 - Qué es: local especializado en onigiris y pokes
 - Dirección: {J["direccion"]}, {J["barrio"]}, {J["ciudad"]}, Argentina
-- Elaboración kosher certificada por Ajdut Kosher
+- Primer local de onigiris con certificación kosher de Argentina (Ajdut Kosher)
 - Calificación: {J["rating"]}
 - Horarios:
 {hor}
