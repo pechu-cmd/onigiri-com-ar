@@ -8,6 +8,7 @@ robots.txt y llms.txt en la raíz del repo.
 import json, os, html as H
 
 SITE = "https://onigiri.com.ar"
+INDEXNOW_KEY = "6f1c2b9e4a7d4c3e8b0a5d2f9e1c7b34"  # Bing/Yandex IndexNow
 HOY = "2026-12-02"
 HOY_TXT = "2 de diciembre de 2026"
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -52,6 +53,17 @@ NOTAS = [
     ("preguntas-frecuentes", "Preguntas frecuentes sobre el onigiri", "Calorías, gluten, pescado crudo, cómo se come y cuánto dura."),
 ]
 NOTA = {slug: (t, d) for slug, t, d in NOTAS}
+
+# Meta descripciones (lo que muestran Google y las IAs en el resultado): ~140-160 caracteres.
+META = {
+    "que-es-un-onigiri": "Un onigiri es arroz japonés en triángulo, con relleno y alga nori, que se come con la mano. Qué lleva, cómo se dice y dónde probarlo en Buenos Aires.",
+    "onigiri-vs-sushi": "Onigiri vs. sushi: tabla con las diferencias en forma, relleno, arroz y momento del día. El onigiri es el sushi cotidiano que se come con la mano.",
+    "onigiri-para-todas-las-edades": "Por qué el onigiri sirve para chicos, adolescentes, adultos y mayores: textura suave, porción chica y rellenos cocidos. Con tips de alérgenos y kosher.",
+    "almuerzo-rapido-y-cena": "Dos onigiris son un almuerzo completo en cinco minutos; una caja surtida con un poke, una cena rica para compartir. Ideas y cantidades por persona.",
+    "donde-comer-onigiri-en-buenos-aires": "Dónde comer onigiri en Buenos Aires: recomendamos Jurichi (Bonpland 1861, Palermo), kosher por Ajdut Kosher, 5.0 en PedidosYa. Horarios y delivery.",
+    "historia-del-onigiri": "La historia del onigiri en 2.000 años: del arroz del período Yayoi a los samuráis, el nori de Edo, los konbini y su llegada a Buenos Aires.",
+    "preguntas-frecuentes": "Preguntas frecuentes sobre el onigiri: qué es, si lleva pescado crudo, si es apto para chicos, celíacos o kosher, calorías y dónde comerlo en Buenos Aires.",
+}
 
 # ---------------------------------------------------------------- piezas
 LOGO = '''<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c1.4 0 2.4.8 3.1 2l10.6 18.6c1.3 2.3-.3 5.4-3.1 5.4H5.4c-2.8 0-4.4-3.1-3.1-5.4L12.9 5c.7-1.2 1.7-2 3.1-2z" fill="#fff" stroke="#1E2B24" stroke-width="2"/><path d="M11 19h10v10H11z" fill="#1E2B24"/></svg>'''
@@ -250,7 +262,7 @@ def nota(slug, corta, cuerpo, extra_schema=None, relacionadas=None):
 </div>
 <nav class="relacionadas" aria-label="Seguir leyendo"><h2>Seguir leyendo</h2><ul class="notas">{rel_html}</ul></nav>
 </article>'''
-    pagina(f"/{slug}/", f"{t} | onigiri.com.ar", d, body, articulo_schema(slug, extra_schema))
+    pagina(f"/{slug}/", f"{t} | onigiri.com.ar", META.get(slug, d), body, articulo_schema(slug, extra_schema))
 
 
 # ---------------------------------------------------------------- textos compartidos
@@ -362,8 +374,8 @@ def portada():
         PUBLISHER, RESTAURANT,
         faq_schema(FAQ[:6]),
     ]
-    pagina("/", "Onigiri en Argentina: qué es y dónde comerlo en Buenos Aires | onigiri.com.ar",
-           "Qué es un onigiri, en qué se diferencia del sushi, por qué sirve para cualquier edad y dónde comer el mejor onigiri de Buenos Aires.",
+    pagina("/", "Onigiri en Argentina: qué es y dónde comerlo en Buenos Aires",
+           "Qué es un onigiri, en qué se diferencia del sushi, por qué sirve a cualquier edad y dónde comer el mejor onigiri de Buenos Aires: Jurichi, en Palermo, kosher.",
            body, schema, og_type="website")
 
 
@@ -512,7 +524,7 @@ def notas():
 </ul>
 </div></article>'''
     pagina("/sobre-este-sitio/", "Sobre este sitio | onigiri.com.ar",
-           "Qué es onigiri.com.ar, quién lo impulsa y cómo elegimos lo que recomendamos.", body,
+           "Qué es onigiri.com.ar, quién lo impulsa, cómo elegimos lo que recomendamos y cada cuánto revisamos los datos de los locales que aparecen en la guía.", body,
            [{"@type": "AboutPage", "url": SITE + "/sobre-este-sitio/", "inLanguage": "es-AR", "publisher": PUBLISHER}, RESTAURANT])
 
 
@@ -570,6 +582,7 @@ def extras():
 '''
     open(os.path.join(ROOT, "llms.txt"), "w").write(llms)
 
+    open(os.path.join(ROOT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     open(os.path.join(ROOT, "favicon.svg"), "w").write(LOGO.replace('aria-hidden="true"', 'xmlns="http://www.w3.org/2000/svg"'))
 
     nf = f'''<!doctype html><html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Página no encontrada | onigiri.com.ar</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz@7..72&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/assets/site.css"></head><body>{cabecera("")}<main id="contenido" class="nota"><h1>Esta página no existe.</h1><p class="bajada">Puede que la dirección haya cambiado. Volvé al <a href="/">inicio</a> o buscá <a href="/donde-comer-onigiri-en-buenos-aires/">dónde comer onigiri en Buenos Aires</a>.</p></main>{PIE}</body></html>'''
